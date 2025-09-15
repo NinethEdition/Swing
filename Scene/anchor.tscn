@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://b2nr132y7wxmc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f6byc"]
+radius = 18.0278
+
+[node name="Anchor" type="StaticBody2D" groups=["anchor"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_f6byc")
+debug_color = Color(9.62615e-07, 0.599814, 0.701069, 0.42)

@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtq3ggu2wy6qp"]
+
+[ext_resource type="PackedScene" uid="uid://em4dv8fayxba" path="res://Scene/player.tscn" id="1_mhtsl"]
+[ext_resource type="PackedScene" uid="uid://b2nr132y7wxmc" path="res://Scene/anchor.tscn" id="2_w51g1"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mhtsl"]
+distance = -8.0
+
+[node name="Game" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_mhtsl")]
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(2, -16)
+rotation = 3.14159
+scale = Vector2(0.793724, -0.0446999)
+offset = Vector2(0, -35)
+zoom = Vector2(4, 4)
+position_smoothing_speed = 2.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_mhtsl")
+
+[node name="Anchor" parent="." instance=ExtResource("2_w51g1")]
+position = Vector2(77, -81)
+
+[node name="Anchor2" parent="." instance=ExtResource("2_w51g1")]
+position = Vector2(288, -146)
+
+[node name="Anchor3" parent="." instance=ExtResource("2_w51g1")]
+position = Vector2(181, -142)

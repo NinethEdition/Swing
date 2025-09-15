@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://dtq3ggu2wy6qp"]
+
+[ext_resource type="Script" uid="uid://ba80lshxyj2f" path="res://Scripts/game.gd" id="1_ihreq"]
+[ext_resource type="PackedScene" uid="uid://em4dv8fayxba" path="res://Scene/player.tscn" id="1_mhtsl"]
+[ext_resource type="Texture2D" uid="uid://b7vn0vcmjgoep" path="res://Assets/Pixel Art Game Graphics _ Awesome Jungle Pack - Graphics Dojo (1).jpg" id="2_03iqk"]
+[ext_resource type="Script" uid="uid://duklu42pqvkkn" path="res://Scripts/anchor_manger.gd" id="2_thj8p"]
+[ext_resource type="PackedScene" uid="uid://b2nr132y7wxmc" path="res://Scene/anchor.tscn" id="2_w51g1"]
+[ext_resource type="PackedScene" uid="uid://cxculqwc8eb6r" path="res://Scene/anchor_floor.tscn" id="3_4jv7b"]
+[ext_resource type="PackedScene" uid="uid://c7co22le0c3an" path="res://Scene/anchor_wall.tscn" id="7_h8jt7"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_03iqk"]
+distance = 209.0
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_ihreq")
+
+[node name="AnchorManger" type="Node" parent="."]
+script = ExtResource("2_thj8p")
+anchor_scene = ExtResource("2_w51g1")
+player_node_path = NodePath("../CharacterBody2D")
+spawn_area_width = 300
+spawn_area_height = 300
+anchor_density = 0
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_mhtsl")]
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(2, -16)
+rotation = 3.14159
+scale = Vector2(0.793724, -0.0446999)
+offset = Vector2(0, -35)
+zoom = Vector2(4, 4)
+position_smoothing_speed = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/Camera2D"]
+z_index = -1
+position = Vector2(14.9393, -852.566)
+scale = Vector2(0.222105, 3.86689)
+texture = ExtResource("2_03iqk")
+
+[node name="anchor_floor" parent="." groups=["anchor"] instance=ExtResource("3_4jv7b")]
+position = Vector2(-35, 38)
+
+[node name="DeathZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone"]
+position = Vector2(2, 391)
+shape = SubResource("WorldBoundaryShape2D_03iqk")
+debug_color = Color(1, 0, 0.054902, 0.419608)
+
+[node name="anchor_wall" parent="." groups=["anchor"] instance=ExtResource("7_h8jt7")]
+position = Vector2(209, -15)
+
+[node name="anchor_wall2" parent="." groups=["anchor"] instance=ExtResource("7_h8jt7")]
+position = Vector2(82, -90)
+
+[node name="anchor_wall3" parent="." groups=["anchor"] instance=ExtResource("7_h8jt7")]
+position = Vector2(276, -397)
+
+[node name="anchor_floor2" parent="." groups=["anchor"] instance=ExtResource("3_4jv7b")]
+position = Vector2(214, -299)
+
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
